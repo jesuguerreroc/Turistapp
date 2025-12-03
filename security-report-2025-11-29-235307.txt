@@ -1,0 +1,44 @@
+Fecha: 2025-11-29 23:53:07
+========================================
+
+
+[1] DETECCION DE SECRETOS (Gitleaks)
+--------------------------------------
+[ADVERTENCIA] Se encontraron secretos (revisar si son .env local)
+
+[2] AUDITORIA DE DEPENDENCIAS (npm audit)
+--------------------------------------
+Total de vulnerabilidades: 7
+  - Criticas: 0
+  - Altas: 0
+  - Moderadas: 7
+  - Bajas: 0
+
+[OK] No hay vulnerabilidades criticas o altas
+
+[3] DEPENDENCIAS DESACTUALIZADAS
+--------------------------------------
+[ADVERTENCIA] Hay 63 paquetes desactualizados
+Ejecutar: npm run security:dependencies
+
+[4] ANALISIS DE CODIGO (ESLint)
+--------------------------------------
+[ADVERTENCIA] Se encontraron problemas de linting
+Ejecutar: npm run lint
+
+[5] TESTS UNITARIOS
+--------------------------------------
+[ERROR] Algunos tests fallaron
+Ejecutar: npm test
+
+========================================
+RESUMEN DE SEGURIDAD
+========================================
+
+[INFO] Reporte generado: security-report-2025-11-29-235307.txt
+
+[DOCS] Para mas informacion, consulta:
+  - GUIA_SEGURIDAD_COMPLETA.md
+  - tests/RESUMEN_SEGURIDAD.md
+
+[OK] Reporte completo guardado en: security-report-2025-11-29-235307.txt

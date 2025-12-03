@@ -1,0 +1,133 @@
+# Configuración de Gitleaks para TuristApp
+# Detecta secretos y credenciales expuestas en el código
+
+title = "Configuración de Gitleaks para TuristApp"
+
+# Reglas personalizadas para detectar secretos comunes
+
+[[rules]]
+id = "supabase-anon-key"
+description = "Clave anónima de Supabase expuesta"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.'''
+tags = ["key", "supabase"]
+
+[[rules]]
+id = "supabase-service-key"
+description = "Clave de servicio de Supabase expuesta"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.'''
+tags = ["key", "supabase", "critical"]
+
+[[rules]]
+id = "generic-api-key"
+description = "API key genérica expuesta"
+regex = '''(?i)(api[_-]?key|apikey)['"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-]{20,}'''
+tags = ["key", "API"]
+
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key ID"
+regex = '''AKIA[0-9A-Z]{16}'''
+tags = ["key", "AWS"]
+
+[[rules]]
+id = "aws-secret-key"
+description = "AWS Secret Access Key"
+regex = '''(?i)aws(.{0,20})?['\"][0-9a-zA-Z\/+]{40}['\"]'''
+tags = ["key", "AWS"]
+
+[[rules]]
+id = "github-token"
+description = "GitHub Personal Access Token"
+regex = '''ghp_[0-9a-zA-Z]{36}'''
+tags = ["key", "github"]
+
+[[rules]]
+id = "github-oauth"
+description = "GitHub OAuth Access Token"
+regex = '''gho_[0-9a-zA-Z]{36}'''
+tags = ["key", "github"]
+
+[[rules]]
+id = "slack-token"
+description = "Slack Token"
+regex = '''xox[baprs]-([0-9a-zA-Z]{10,48})'''
+tags = ["key", "slack"]
+
+[[rules]]
+id = "google-api-key"
+description = "Google API Key"
+regex = '''AIza[0-9A-Za-z\\-_]{35}'''
+tags = ["key", "google"]
+
+[[rules]]
+id = "stripe-key"
+description = "Stripe API Key"
+regex = '''(?i)stripe(.{0,20})?['\"][sk|pk]_[live|test]_[0-9a-zA-Z]{24}['\"]'''
+tags = ["key", "stripe"]
+
+[[rules]]
+id = "mailgun-api-key"
+description = "Mailgun API Key"
+regex = '''key-[0-9a-zA-Z]{32}'''
+tags = ["key", "mailgun"]
+
+[[rules]]
+id = "paypal-token"
+description = "PayPal Token"
+regex = '''access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}'''
+tags = ["key", "paypal"]
+
+[[rules]]
+id = "private-key"
+description = "Private Key"
+regex = '''-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY( BLOCK)?-----'''
+tags = ["key", "private"]
+
+[[rules]]
+id = "jwt-token"
+description = "JWT Token"
+regex = '''eyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*'''
+tags = ["jwt"]
+
+[[rules]]
+id = "password-in-url"
+description = "Password en URL"
+regex = '''[a-zA-Z]{3,10}:\/\/[^:\/\s]+:[^@\/\s]+@[^\/\s]+'''
+tags = ["password", "url"]
+
+[[rules]]
+id = "basic-auth-header"
+description = "Authorization Header con Basic Auth"
+regex = '''(?i)authorization\s*:\s*basic\s+[a-zA-Z0-9+\/=]{20,}'''
+tags = ["auth", "header"]
+
+# Archivos y carpetas a ignorar
+[allowlist]
+paths = [
+	'''\.git/''',
+	'''node_modules/''',
+	'''dist/''',
+	'''build/''',
+	'''coverage/''',
+	'''tests/performance/results/''',
+	'''\.(lock|lockb)$''',
+	'''package-lock\.json''',
+	'''bun\.lockb''',
+	'''.env.example''',
+	'''.*\.md$''',
+]
+
+# Commits específicos a ignorar (si es necesario)
+commits = []
+
+# Reglas específicas a ignorar (regexes simples)
+regexes = [
+	'''VITE_SUPABASE_(URL|ANON_KEY)''',
+	'''tu-proyecto''',
+	'''ejemplo\.com''',
+	'''test@example\.com''',
+	'''password123''',
+	'''tu-anon-key-aqui''',
+	'''import.*from.*types''',
+]
+

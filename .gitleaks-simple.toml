@@ -1,0 +1,50 @@
+# Configuración Simple de Gitleaks para TuristApp
+# Si .gitleaks.toml tiene problemas, usa este archivo con: gitleaks detect --config .gitleaks-simple.toml
+
+title = "Gitleaks - TuristApp"
+
+# Reglas de detección
+[[rules]]
+id = "supabase-key"
+description = "Clave de Supabase"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.'''
+
+[[rules]]
+id = "generic-api-key"
+description = "API Key genérica"
+regex = '''(?i)(api[_-]?key|apikey)['"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-]{20,}'''
+
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key"
+regex = '''AKIA[0-9A-Z]{16}'''
+
+[[rules]]
+id = "github-token"
+description = "GitHub Token"
+regex = '''gh[ps]_[0-9a-zA-Z]{36}'''
+
+[[rules]]
+id = "private-key"
+description = "Private Key"
+regex = '''-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY'''
+
+[[rules]]
+id = "password-in-url"
+description = "Password en URL"
+regex = '''[a-zA-Z]{3,10}:\/\/[^:\/\s]+:[^@\/\s]+@[^\/\s]+'''
+
+# Whitelist simple
+[allowlist]
+paths = [
+	'''\.git/''',
+	'''node_modules/''',
+	'''dist/''',
+	'''build/''',
+	'''coverage/''',
+	'''package-lock\.json''',
+	'''bun\.lockb''',
+	'''.env.example''',
+]
+
+
